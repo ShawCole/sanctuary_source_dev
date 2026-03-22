@@ -1,0 +1,37 @@
+[
+  {
+    "id": "u_admin",
+    "email": "admin@sanctuary.source",
+    "name": "Admin User",
+    "role": "admin",
+    "region": "US"
+  },
+  {
+    "id": "u_host_1",
+    "email": "host1@sanctuary.source",
+    "name": "Host One",
+    "role": "host",
+    "region": "US"
+  },
+  {
+    "id": "u_host_2",
+    "email": "host2@sanctuary.source",
+    "name": "Host Two",
+    "role": "host",
+    "region": "UK"
+  },
+  {
+    "id": "u_seeker_1",
+    "email": "maya@gmail.com",
+    "name": "Maya",
+    "role": "seeker",
+    "region": "US"
+  },
+  {
+    "id": "u_seeker_2",
+    "email": "jorge@outlook.com",
+    "name": "Jorge",
+    "role": "seeker",
+    "region": "EEA"
+  }
+]

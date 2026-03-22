@@ -1,0 +1,309 @@
+{
+  "version": "1.1",
+  "meta": {
+    "appName": "Sanctuary.Source",
+    "role": "admin",
+    "goals": [
+      "quality",
+      "compliance",
+      "revenue"
+    ]
+  },
+  "navigation": [
+    {
+      "path": "/admin/moderation",
+      "label": "Moderation"
+    },
+    {
+      "path": "/admin/dataops",
+      "label": "Data Ops"
+    },
+    {
+      "path": "/admin/pricing",
+      "label": "Pricing"
+    },
+    {
+      "path": "/admin/consent",
+      "label": "Consent"
+    },
+    {
+      "path": "/admin/impersonate",
+      "label": "Impersonate",
+      "featureFlag": "impersonation_ui"
+    }
+  ],
+  "screens": [
+    {
+      "id": "moderation",
+      "path": "/admin/moderation",
+      "purpose": "Approve/Reject listings.",
+      "layout": {
+        "columns": 12,
+        "sections": [
+          {
+            "row": [
+              {
+                "span": 12,
+                "widgets": [
+                  {
+                    "type": "Table",
+                    "id": "moderation_queue"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "analytics": [
+        "listing_approved"
+      ]
+    },
+    {
+      "id": "dataops",
+      "path": "/admin/dataops",
+      "purpose": "Manage taxonomy and keywords.",
+      "layout": {
+        "columns": 8,
+        "sections": [
+          {
+            "row": [
+              {
+                "span": 8,
+                "widgets": [
+                  {
+                    "type": "Form",
+                    "id": "keywords_manager"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "analytics": []
+    },
+    {
+      "id": "pricing",
+      "path": "/admin/pricing",
+      "purpose": "Edit plans and features.",
+      "layout": {
+        "columns": 12,
+        "sections": [
+          {
+            "row": [
+              {
+                "span": 12,
+                "widgets": [
+                  {
+                    "type": "Grid",
+                    "id": "plan_cards",
+                    "props": {
+                      "columns": 3
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "analytics": []
+    },
+    {
+      "id": "consent",
+      "path": "/admin/consent",
+      "purpose": "Handle DSAR requests and consent.",
+      "layout": {
+        "columns": 12,
+        "sections": [
+          {
+            "row": [
+              {
+                "span": 12,
+                "widgets": [
+                  {
+                    "type": "Table",
+                    "id": "dsar_table"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "analytics": [
+        "dsar_completed"
+      ]
+    },
+    {
+      "id": "impersonate_admin",
+      "path": "/admin/impersonate",
+      "purpose": "Impersonate any user for support and QA (audited).",
+      "layout": {
+        "columns": 8,
+        "sections": [
+          {
+            "row": [
+              {
+                "span": 8,
+                "widgets": [
+                  {
+                    "type": "Card",
+                    "id": "impersonation_panel"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "featureFlags": [
+        "impersonation_ui"
+      ],
+      "analytics": [
+        "impersonation_started",
+        "impersonation_ended"
+      ]
+    }
+  ],
+  "featureFlags": [
+    {
+      "id": "faqs_v1",
+      "default": true,
+      "description": "Enable FAQs on seeker detail page."
+    },
+    {
+      "id": "map_view",
+      "default": false,
+      "description": "Enable map view on Explore."
+    },
+    {
+      "id": "heatmap_geo",
+      "default": false,
+      "description": "Enable geo heatmap in Host Audience."
+    },
+    {
+      "id": "impersonation_ui",
+      "default": true,
+      "description": "Show impersonation controls."
+    }
+  ],
+  "analytics": {
+    "events": [
+      {
+        "id": "search_performed",
+        "props": [
+          "q",
+          "theme",
+          "results_count"
+        ]
+      },
+      {
+        "id": "retreat_viewed",
+        "props": [
+          "retreat_id"
+        ]
+      },
+      {
+        "id": "checkout_started",
+        "props": [
+          "retreat_id"
+        ]
+      },
+      {
+        "id": "checkout_completed",
+        "props": [
+          "retreat_id",
+          "amount"
+        ]
+      },
+      {
+        "id": "retreat_saved",
+        "props": [
+          "retreat_id"
+        ]
+      },
+      {
+        "id": "host_dashboard_viewed"
+      },
+      {
+        "id": "lead_stage_updated",
+        "props": [
+          "lead_id",
+          "stage"
+        ]
+      },
+      {
+        "id": "audience_synced",
+        "props": [
+          "platform",
+          "audience_name",
+          "cohort_keyword",
+          "cohort_geo",
+          "count"
+        ]
+      },
+      {
+        "id": "listing_approved",
+        "props": [
+          "retreat_id"
+        ]
+      },
+      {
+        "id": "dsar_completed",
+        "props": [
+          "request_id",
+          "type"
+        ]
+      },
+      {
+        "id": "impersonation_started",
+        "props": [
+          "actor_role",
+          "target_role",
+          "target_user_id"
+        ]
+      },
+      {
+        "id": "impersonation_ended",
+        "props": [
+          "actor_role",
+          "duration_ms"
+        ]
+      }
+    ],
+    "attributionModel": "last_touch"
+  },
+  "copy": {
+    "languages": [
+      "en"
+    ],
+    "strings": {
+      "cta.search": {
+        "en": "Search"
+      },
+      "cta.save": {
+        "en": "Save"
+      },
+      "cta.view": {
+        "en": "View"
+      },
+      "cta.checkout": {
+        "en": "Start Inquiry / Checkout"
+      },
+      "toast.saved": {
+        "en": "Saved to your list."
+      },
+      "toast.profile_saved": {
+        "en": "Profile updated."
+      },
+      "toast.checkout_success": {
+        "en": "Payment confirmed. We\u2019ve emailed your confirmation."
+      },
+      "inline.payment_failed": {
+        "en": "Payment failed. Please try another card."
+      }
+    }
+  }
+}

@@ -1,0 +1,382 @@
+{
+  "version": "1.1",
+  "meta": {
+    "appName": "Sanctuary.Source",
+    "role": "seeker",
+    "goals": [
+      "discover",
+      "compare",
+      "book"
+    ]
+  },
+  "navigation": [
+    {
+      "path": "/explore",
+      "label": "Explore"
+    },
+    {
+      "path": "/saved",
+      "label": "Saved"
+    },
+    {
+      "path": "/profile",
+      "label": "Profile"
+    }
+  ],
+  "screens": [
+    {
+      "id": "explore",
+      "path": "/explore",
+      "purpose": "Search and browse retreats.",
+      "layout": {
+        "columns": 12,
+        "sections": [
+          {
+            "row": [
+              {
+                "span": 12,
+                "widgets": [
+                  {
+                    "type": "Card",
+                    "id": "filters",
+                    "props": {
+                      "fields": [
+                        "q",
+                        "theme",
+                        "price_min",
+                        "price_max",
+                        "location"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Grid",
+                    "id": "results",
+                    "props": {
+                      "columns": 3,
+                      "cardRef": "retreat_card"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "validations": [
+        {
+          "when": "min_price && max_price && min_price > max_price",
+          "message": "Minimum price cannot exceed maximum."
+        }
+      ],
+      "analytics": [
+        "search_performed"
+      ]
+    },
+    {
+      "id": "retreat_detail",
+      "path": "/retreat/:id",
+      "purpose": "Evaluate a retreat and start checkout.",
+      "layout": {
+        "columns": 12,
+        "sections": [
+          {
+            "row": [
+              {
+                "span": 8,
+                "widgets": [
+                  {
+                    "type": "Image",
+                    "id": "hero"
+                  },
+                  {
+                    "type": "Text",
+                    "id": "title"
+                  },
+                  {
+                    "type": "Text",
+                    "id": "meta_line"
+                  },
+                  {
+                    "type": "Text",
+                    "id": "summary"
+                  },
+                  {
+                    "type": "Card",
+                    "id": "itinerary",
+                    "props": {
+                      "type": "list"
+                    }
+                  }
+                ]
+              },
+              {
+                "span": 4,
+                "widgets": [
+                  {
+                    "type": "Card",
+                    "id": "booking_panel",
+                    "props": {
+                      "cta": "Start Inquiry / Checkout"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "featureFlags": [
+        "faqs_v1"
+      ],
+      "analytics": [
+        "retreat_viewed",
+        "checkout_started"
+      ]
+    },
+    {
+      "id": "checkout",
+      "path": "/checkout",
+      "purpose": "Collect payment or inquiry details.",
+      "layout": {
+        "columns": 12,
+        "sections": [
+          {
+            "row": [
+              {
+                "span": 7,
+                "widgets": [
+                  {
+                    "type": "Form",
+                    "id": "contact"
+                  },
+                  {
+                    "type": "Form",
+                    "id": "payment"
+                  },
+                  {
+                    "type": "Form",
+                    "id": "consent"
+                  }
+                ]
+              },
+              {
+                "span": 5,
+                "widgets": [
+                  {
+                    "type": "Card",
+                    "id": "summary"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "validations": [
+        {
+          "when": "!email || !isEmail(email)",
+          "message": "Please enter a valid email."
+        },
+        {
+          "when": "!tos",
+          "message": "You must accept the terms."
+        }
+      ],
+      "analytics": [
+        "checkout_started",
+        "checkout_completed"
+      ]
+    },
+    {
+      "id": "saved",
+      "path": "/saved",
+      "purpose": "View saved retreats.",
+      "layout": {
+        "columns": 12,
+        "sections": [
+          {
+            "row": [
+              {
+                "span": 12,
+                "widgets": [
+                  {
+                    "type": "Grid",
+                    "id": "saved_grid",
+                    "props": {
+                      "columns": 3
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "analytics": []
+    },
+    {
+      "id": "profile",
+      "path": "/profile",
+      "purpose": "Manage profile and consent.",
+      "layout": {
+        "columns": 8,
+        "sections": [
+          {
+            "row": [
+              {
+                "span": 8,
+                "widgets": [
+                  {
+                    "type": "Form",
+                    "id": "profile_form"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "analytics": []
+    }
+  ],
+  "featureFlags": [
+    {
+      "id": "faqs_v1",
+      "default": true,
+      "description": "Enable FAQs on seeker detail page."
+    },
+    {
+      "id": "map_view",
+      "default": false,
+      "description": "Enable map view on Explore."
+    },
+    {
+      "id": "heatmap_geo",
+      "default": false,
+      "description": "Enable geo heatmap in Host Audience."
+    },
+    {
+      "id": "impersonation_ui",
+      "default": true,
+      "description": "Show impersonation controls."
+    }
+  ],
+  "analytics": {
+    "events": [
+      {
+        "id": "search_performed",
+        "props": [
+          "q",
+          "theme",
+          "results_count"
+        ]
+      },
+      {
+        "id": "retreat_viewed",
+        "props": [
+          "retreat_id"
+        ]
+      },
+      {
+        "id": "checkout_started",
+        "props": [
+          "retreat_id"
+        ]
+      },
+      {
+        "id": "checkout_completed",
+        "props": [
+          "retreat_id",
+          "amount"
+        ]
+      },
+      {
+        "id": "retreat_saved",
+        "props": [
+          "retreat_id"
+        ]
+      },
+      {
+        "id": "host_dashboard_viewed"
+      },
+      {
+        "id": "lead_stage_updated",
+        "props": [
+          "lead_id",
+          "stage"
+        ]
+      },
+      {
+        "id": "audience_synced",
+        "props": [
+          "platform",
+          "audience_name",
+          "cohort_keyword",
+          "cohort_geo",
+          "count"
+        ]
+      },
+      {
+        "id": "listing_approved",
+        "props": [
+          "retreat_id"
+        ]
+      },
+      {
+        "id": "dsar_completed",
+        "props": [
+          "request_id",
+          "type"
+        ]
+      },
+      {
+        "id": "impersonation_started",
+        "props": [
+          "actor_role",
+          "target_role",
+          "target_user_id"
+        ]
+      },
+      {
+        "id": "impersonation_ended",
+        "props": [
+          "actor_role",
+          "duration_ms"
+        ]
+      }
+    ],
+    "attributionModel": "last_touch"
+  },
+  "copy": {
+    "languages": [
+      "en"
+    ],
+    "strings": {
+      "cta.search": {
+        "en": "Search"
+      },
+      "cta.save": {
+        "en": "Save"
+      },
+      "cta.view": {
+        "en": "View"
+      },
+      "cta.checkout": {
+        "en": "Start Inquiry / Checkout"
+      },
+      "toast.saved": {
+        "en": "Saved to your list."
+      },
+      "toast.profile_saved": {
+        "en": "Profile updated."
+      },
+      "toast.checkout_success": {
+        "en": "Payment confirmed. We\u2019ve emailed your confirmation."
+      },
+      "inline.payment_failed": {
+        "en": "Payment failed. Please try another card."
+      }
+    }
+  }
+}

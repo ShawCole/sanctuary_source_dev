@@ -1,0 +1,26 @@
+
+Sanctuary.Source — Config Kit (v1.1) — Instructions
+
+1) Validate:
+   - Run `npm i` then `npm run validate` to validate seeker/host/admin configs against the schema.
+
+2) Integrate into your React app:
+   - Copy `schemas/`, `configs/`, `src/config/`, `src/auth/`, `src/components/ImpersonationControls.tsx`, `data/users.json`.
+   - Install: `npm i ajv ajv-formats`.
+   - Wrap your root with `ImpersonationProvider` and `ConfigProvider`.
+   - Replace hardcoded nav with `getNav(config)` to stay in sync with config.
+
+3) Impersonation:
+   - Admin may impersonate any user; host may impersonate a seeker only.
+   - Use `<ImpersonationPanel allowedTargets={['seeker','host','admin']}/>` for admin.
+     Use `<ImpersonationPanel allowedTargets={['seeker']}/>` for host.
+   - The `<ImpersonationBadge/>` shows when impersonating and lets you stop.
+
+4) Security Checklist:
+   - Replace localStorage audit with backend audit logs before production.
+   - Log the reason for impersonation and require a ticket link if possible.
+   - Respect consent/region rules when viewing PII in impersonation sessions.
+
+5) Editing configs:
+   - Update `configs/*.ui.json` to change nav/screen layout/feature flags.
+   - Always run `npm run validate` after changes.

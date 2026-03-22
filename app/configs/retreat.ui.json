@@ -1,0 +1,140 @@
+{
+    "version": "1.1",
+    "meta": {
+        "appName": "Sanctuary.Source",
+        "role": "retreat",
+        "goals": [
+            "manage_space",
+            "availability",
+            "pricing"
+        ]
+    },
+    "navigation": [
+        {
+            "path": "/retreat/dashboard",
+            "label": "Dashboard"
+        },
+        {
+            "path": "/retreat/spaces",
+            "label": "Spaces"
+        },
+        {
+            "path": "/retreat/calendar",
+            "label": "Calendar"
+        },
+        {
+            "path": "/retreat/impersonate",
+            "label": "Impersonate",
+            "featureFlag": "impersonation_ui"
+        }
+    ],
+    "screens": [
+        {
+            "id": "retreat_dashboard",
+            "path": "/retreat/dashboard",
+            "purpose": "Overview of space utilization and requests.",
+            "layout": {
+                "columns": 12,
+                "sections": [
+                    {
+                        "row": [
+                            {
+                                "span": 4,
+                                "widgets": [
+                                    {
+                                        "type": "Card",
+                                        "id": "kpi_util"
+                                    }
+                                ]
+                            },
+                            {
+                                "span": 4,
+                                "widgets": [
+                                    {
+                                        "type": "Card",
+                                        "id": "kpi_requests"
+                                    }
+                                ]
+                            },
+                            {
+                                "span": 4,
+                                "widgets": [
+                                    {
+                                        "type": "Card",
+                                        "id": "kpi_revenue"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "retreat_spaces",
+            "path": "/retreat/spaces",
+            "purpose": "Manage venues, amenities, and capacity.",
+            "layout": {
+                "columns": 12,
+                "sections": [
+                    {
+                        "row": [
+                            {
+                                "span": 12,
+                                "widgets": [
+                                    {
+                                        "type": "Table",
+                                        "id": "spaces_table"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "retreat_calendar",
+            "path": "/retreat/calendar",
+            "purpose": "View and edit availability.",
+            "layout": {
+                "columns": 12,
+                "sections": [
+                    {
+                        "row": [
+                            {
+                                "span": 12,
+                                "widgets": [
+                                    {
+                                        "type": "Card",
+                                        "id": "calendar_card"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    ],
+    "featureFlags": [
+        {
+            "id": "impersonation_ui",
+            "default": true,
+            "description": "Show impersonation controls."
+        }
+    ],
+    "analytics": {
+        "events": [
+            {
+                "id": "space_saved"
+            }
+        ]
+    },
+    "copy": {
+        "languages": [
+            "en"
+        ],
+        "strings": {}
+    }
+}

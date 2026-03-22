@@ -1,0 +1,329 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sanctuary.source/schemas/ui-config-1.1.json",
+  "title": "Sanctuary.Source UI Config (v1.1)",
+  "type": "object",
+  "required": [
+    "version",
+    "meta",
+    "navigation",
+    "screens",
+    "featureFlags",
+    "analytics",
+    "copy"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.1"
+    },
+    "meta": {
+      "type": "object",
+      "required": [
+        "appName",
+        "role",
+        "goals"
+      ],
+      "properties": {
+        "appName": {
+          "type": "string",
+          "const": "Sanctuary.Source"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "seeker",
+            "host",
+            "admin",
+            "retreat"
+          ]
+        },
+        "goals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "navigation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "label"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^/(admin|host|[a-z0-9-]+)(/[a-z0-9-:]+)*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "featureFlag": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "screens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "path",
+          "purpose",
+          "layout"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^/([a-z0-9-]+)(/[a-z0-9-:]+)*$"
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          },
+          "layout": {
+            "type": "object",
+            "required": [
+              "columns",
+              "sections"
+            ],
+            "properties": {
+              "columns": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              },
+              "sections": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "row"
+                  ],
+                  "properties": {
+                    "row": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "span",
+                          "widgets"
+                        ],
+                        "properties": {
+                          "span": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 12
+                          },
+                          "widgets": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "required": [
+                                "type"
+                              ],
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "Card",
+                                    "Grid",
+                                    "Table",
+                                    "Form",
+                                    "Image",
+                                    "Button",
+                                    "Text",
+                                    "Select",
+                                    "Input",
+                                    "Accordion"
+                                  ]
+                                },
+                                "id": {
+                                  "type": "string",
+                                  "pattern": "^[a-z0-9_-]+$"
+                                },
+                                "binding": {
+                                  "type": "string"
+                                },
+                                "props": {
+                                  "type": "object",
+                                  "additionalProperties": true
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            "minItems": 1
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "minItems": 1
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "validations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "when",
+                "message"
+              ],
+              "properties": {
+                "when": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "analytics": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9_.-]+$"
+            },
+            "uniqueItems": true
+          },
+          "featureFlags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "featureFlags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "default"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_.-]+$"
+          },
+          "default": {
+            "type": "boolean"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    },
+    "analytics": {
+      "type": "object",
+      "required": [
+        "events"
+      ],
+      "properties": {
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9_.-]+$"
+              },
+              "props": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_.-]+$"
+                },
+                "uniqueItems": true
+              }
+            },
+            "additionalProperties": false
+          },
+          "uniqueItems": true
+        },
+        "attributionModel": {
+          "type": "string",
+          "enum": [
+            "first_touch",
+            "last_touch",
+            "data_driven"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "copy": {
+      "type": "object",
+      "required": [
+        "languages",
+        "strings"
+      ],
+      "properties": {
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "strings": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-z0-9_.-]+$": {
+              "type": "object",
+              "patternProperties": {
+                "^[a-z]{2}(-[A-Z]{2})?$": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
